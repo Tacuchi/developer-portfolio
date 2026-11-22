@@ -77,7 +77,7 @@ La vista previa de Astro y la prueba del servidor Nginx cubren comportamientos d
 ## Cómo funciona
 
 Astro convierte los datos y componentes en páginas estáticas.
-La imagen final sirve esos archivos con Nginx; Preact activa el selector cuando el pie se hace visible.
+La imagen final sirve esos archivos con Nginx; Preact activa el selector de tema al cargar el inicio y, en las subpáginas, cuando el pie se hace visible.
 La preferencia del tema queda en el navegador, y el CV se abre mediante un enlace a la api.
 
 ![Diagrama de contexto de developer-portfolio](docs/architecture/context.svg)

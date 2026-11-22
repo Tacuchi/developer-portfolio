@@ -1,6 +1,6 @@
 # Arquitectura de developer-portfolio
 
-Revisado el 2026-11-18 contra la versión 0.0.1 (commit `5afb0a3`).
+Revisado el 2026-11-22 contra la versión 0.0.1 (commit `8ab6cdf`).
 
 Este documento da la vista general: qué partes existen, cómo se hablan y qué reglas no se rompen.
 Describe el sitio público, su generación estática y su receta de publicación.
@@ -68,8 +68,8 @@ No se observa una conexión con el panel, el lector local ni la base de datos.
 |---|---|---|
 | Datos del sitio | Define identidad, contacto, perfiles, CV, proyectos y trayectoria. | `src/data/` |
 | Páginas estáticas | Compone inicio, catálogo, fichas, trayectoria y error 404. | `src/pages/` |
-| Plantilla común | Comparte cabecera, pie, metadatos y arranque del tema. | `src/layouts/BaseLayout.astro` |
-| Componentes visuales | Presenta fichas, esquemas, navegación y enlaces. | `src/components/` |
+| Plantilla común | Comparte metadatos y arranque del tema; da el panel al inicio y la barra y el pie a las subpáginas. | `src/layouts/BaseLayout.astro` |
+| Componentes visuales | Presenta panel, barra, pie, fichas, esquemas, enlaces y fondo decorativo. | `src/components/` |
 | Tema | Guarda la preferencia y aplica el modo claro, oscuro o del sistema. | `src/stores/theme.ts`, `src/components/ThemeToggle.tsx` |
 | Servidor final | Sirve el contenido estático y aplica error, caché y redirección. | `Dockerfile`, `nginx.conf` |
 | Comprobaciones y publicación | Revisa HTML, prueba la imagen y pide el despliegue. | `scripts/check-site.mjs`, `scripts/smoke-server.sh`, `.github/workflows/deploy.yml` |
@@ -81,8 +81,8 @@ Reglas que no se rompen:
 - Las páginas de detalle se generan desde el arreglo de proyectos con `getStaticPaths`.
 - La lista separa destacados y otros proyectos a partir del mismo arreglo.
 - `/cv` es un enlace: no se genera como página ni entra al sitemap.
-- El componente Preact del selector se hidrata cuando el pie se hace visible.
-- El tema inicial se aplica en la cabecera, antes de renderizar el cuerpo.
+- El selector de tema se hidrata al cargar el inicio y, en las subpáginas, al verse el pie.
+- El tema inicial se aplica en el `head` del HTML, antes de renderizar el cuerpo.
 - Una ruta inexistente responde 404; la página de error lleva `noindex` y `no-store`.
 - Un push que solo cambia `README.md`, `ARCHITECTURE.md` o `docs/**` no ejecuta el flujo.
 - El trabajo que publica la imagen y despliega solo corre en `main`; sin secretos omite el despliegue.
@@ -93,10 +93,10 @@ Construir y leer el sitio:
 
 1. `npm run build` ejecuta Astro y carga los datos TypeScript y los recursos públicos.
 2. `getStaticPaths` enumera los proyectos y crea una ficha por cada `slug`.
-3. La plantilla añade metadatos, navegación y pie a cada página; sitemap se integra en la construcción.
+3. La plantilla añade metadatos, el panel con el menú de secciones al inicio y la barra y el pie a las subpáginas; sitemap se integra al construir.
 4. La imagen final copia `dist/` y Nginx atiende las solicitudes sin ejecutar Astro.
-5. Al recibir HTML, el navegador lee `theme`, con `system` como valor inicial si falta.
-6. Al hacerse visible el selector, Preact permite cambiar el tema y persistir la elección.
+5. Al recibir HTML, el navegador lee `theme`, con `system` como valor inicial si falta o si el almacenamiento está bloqueado.
+6. Al hidratarse, el selector marca el tema guardado y permite cambiarlo.
 7. Un clic en «Descargar CV» abre `/cv`; la entrega necesita el enrutador declarado.
 
 El segundo recorrido es la [publicación automatizada](docs/configuracion.md#publicación-automatizada): comprueba HTML y servidor, publica la imagen y verifica HTTP tras desplegar.
@@ -156,13 +156,14 @@ Persistencia:
 
 ## 7. Decisiones
 
-Los tres registros están en [la carpeta de decisiones](docs/decisions/).
+Los cuatro registros están en [la carpeta de decisiones](docs/decisions/).
 
 | Decisión | Registro |
 |---|---|
 | No guardar respuestas 404 en caché durante cambios de versión | [0001](docs/decisions/0001-no-guardar-404-en-cache.md) |
 | Verificar el despliegue por la respuesta pública del sitio | [0002](docs/decisions/0002-verificar-el-sitio-por-http.md) |
 | Servir `/cv` por el enrutador y conservar el contenedor estático | [0003](docs/decisions/0003-servir-cv-por-el-enrutador.md) |
+| Inicio con panel fijo y subpáginas a todo el ancho | [0004](docs/decisions/0004-inicio-con-panel-fijo.md) |
 
 No registrado aún:
 
@@ -171,17 +172,17 @@ No registrado aún:
 
 ## Anexo: evidencia
 
-Los números de línea refieren al commit `5afb0a3`. El texto de arriba no enlaza al código a propósito.
+Los números de línea refieren al commit `8ab6cdf`. El texto de arriba no enlaza al código a propósito.
 
 | Sección | Evidencia |
 |---|---|
-| 1. Propósito y metas | `src/data/projects.ts:214-227`, `src/pages/projects/index.astro:16-29`, `Dockerfile:1-12`, `nginx.conf:14-18`, `.github/workflows/deploy.yml:37-50` |
-| 2. Contexto | `src/components/Footer.astro:7-19`, `src/components/Ficha.astro:29-36`, `src/pages/about.astro:75-81`, `.github/workflows/deploy.yml:73-97`, `.github/workflows/deploy.yml:99-111` |
-| 3. Bloques y reglas | `src/pages/projects/[slug].astro:8-13`, `src/layouts/BaseLayout.astro:65-71`, `nginx.conf:7-18`, `.github/workflows/deploy.yml:8-15`, `.github/workflows/deploy.yml:52-61` |
-| 4. Ejecución | `astro.config.mjs:7-12`, `Dockerfile:6-12`, `src/layouts/BaseLayout.astro:65-83`, `src/components/Footer.astro:23`, `src/components/ThemeToggle.tsx:10-19` |
+| 1. Propósito y metas | `src/data/projects.ts:226-239`, `src/pages/projects/index.astro:16-29`, `Dockerfile:1-12`, `nginx.conf:14-18`, `.github/workflows/deploy.yml:37-50` |
+| 2. Contexto | `src/components/Footer.astro:12-18`, `src/components/Ficha.astro:29-36`, `src/pages/about.astro:95-101`, `.github/workflows/deploy.yml:73-97`, `.github/workflows/deploy.yml:99-111` |
+| 3. Bloques y reglas | `src/pages/projects/[slug].astro:7-12`, `src/layouts/BaseLayout.astro:69-80`, `nginx.conf:7-18`, `.github/workflows/deploy.yml:8-15`, `.github/workflows/deploy.yml:52-61` |
+| 4. Ejecución | `astro.config.mjs:7-12`, `src/layouts/BaseLayout.astro:69-101`, `src/components/Panel.astro:46`, `src/components/Footer.astro:20`, `src/components/ThemeToggle.tsx:11-27` |
 | 5. Despliegue | `Dockerfile:1-12`, `package.json:5-10`, `src/stores/theme.ts:3-5`, `.github/workflows/deploy.yml:17-24`, `.github/workflows/deploy.yml:73-97` |
 | 6. Transversales | `src/stores/theme.ts:1-16`, `src/components/Ficha.astro:29-36`, `.github/workflows/deploy.yml:52-61`, `.github/workflows/deploy.yml:84-97`, `src/pages/about.astro:3-4` |
-| 7. Decisiones | `nginx.conf:14-18`, `.github/workflows/deploy.yml:99-111`, `src/data/site.ts:10-11`, `Dockerfile:8-12`, `scripts/check-site.mjs:324-328` |
+| 7. Decisiones | `nginx.conf:14-18`, `.github/workflows/deploy.yml:99-111`, `src/data/site.ts:12-13`, `Dockerfile:8-12`, `scripts/check-site.mjs:362-366` |
 
 La búsqueda de clientes HTTP, formularios y acceso a bases de datos en el código no muestra esos mecanismos.
 

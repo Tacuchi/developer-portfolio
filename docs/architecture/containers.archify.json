@@ -12,7 +12,7 @@
       "url": "https://github.com/Tacuchi/developer-portfolio.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "a67fe67027767971bf970ca81c2bbe3a69bc3b33"
+      "revision": "8ab6cdf6f95908ad9ef81f4e71852b2755883910"
     },
     "legend": {
       "entries": {
@@ -40,17 +40,17 @@
         {
           "path": "src/data/projects.ts",
           "line": 6,
-          "end_line": 15
+          "end_line": 17
         },
         {
           "path": "src/data/site.ts",
           "line": 3,
-          "end_line": 17
+          "end_line": 19
         },
         {
           "path": "src/pages/about.astro",
-          "line": 49,
-          "end_line": 66
+          "line": 57,
+          "end_line": 76
         }
       ]
     },
@@ -122,18 +122,18 @@
       "sources": [
         {
           "path": "src/layouts/BaseLayout.astro",
-          "line": 65,
-          "end_line": 83
+          "line": 69,
+          "end_line": 106
         },
         {
-          "path": "src/components/Footer.astro",
-          "line": 23,
-          "end_line": 23
+          "path": "src/components/Panel.astro",
+          "line": 46,
+          "end_line": 46
         },
         {
           "path": "src/components/ThemeToggle.tsx",
-          "line": 10,
-          "end_line": 19
+          "line": 11,
+          "end_line": 27
         }
       ]
     },
@@ -158,8 +158,8 @@
         },
         {
           "path": "src/layouts/BaseLayout.astro",
-          "line": 65,
-          "end_line": 70
+          "line": 69,
+          "end_line": 79
         }
       ]
     },
@@ -179,13 +179,13 @@
       "sources": [
         {
           "path": "src/data/site.ts",
-          "line": 10,
-          "end_line": 11
+          "line": 12,
+          "end_line": 13
         },
         {
           "path": "src/pages/about.astro",
-          "line": 75,
-          "end_line": 81
+          "line": 95,
+          "end_line": 101
         }
       ]
     }

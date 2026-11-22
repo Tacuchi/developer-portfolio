@@ -11,7 +11,7 @@
       "url": "https://github.com/Tacuchi/developer-portfolio.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "a67fe67027767971bf970ca81c2bbe3a69bc3b33"
+      "revision": "8ab6cdf6f95908ad9ef81f4e71852b2755883910"
     }
   },
   "components": [
@@ -30,9 +30,9 @@
       ],
       "sources": [
         {
-          "path": "src/components/Header.astro",
-          "line": 4,
-          "end_line": 8
+          "path": "src/components/Panel.astro",
+          "line": 6,
+          "end_line": 11
         }
       ]
     },
@@ -58,8 +58,8 @@
         },
         {
           "path": "src/pages/about.astro",
-          "line": 75,
-          "end_line": 81
+          "line": 95,
+          "end_line": 101
         },
         {
           "path": "src/components/Ficha.astro",
@@ -84,8 +84,8 @@
       "sources": [
         {
           "path": "src/components/Footer.astro",
-          "line": 7,
-          "end_line": 19
+          "line": 12,
+          "end_line": 18
         },
         {
           "path": "src/components/Ficha.astro",
@@ -110,8 +110,8 @@
       "sources": [
         {
           "path": "src/data/site.ts",
-          "line": 10,
-          "end_line": 11
+          "line": 12,
+          "end_line": 13
         }
       ]
     }

@@ -34,7 +34,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
           <span class="row-when">{years(exp.period)}</span>
           <div>
             <h3 class="row-title">
-              <a href={`/about#puesto-${index + 1}`}>{exp.role} · {exp.employer}<Arrow /></a>
+              <a href={`/about/#puesto-${index + 1}`}>{exp.role} · {exp.employer}<Arrow /></a>
             </h3>
             <p class="row-text">{exp.description}</p>
             <ul class="row-tags">{exp.tech.map((tech) => <li>{tech}</li>)}</ul>
@@ -42,7 +42,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
         </li>
       ))}
     </ol>
-    <p class="more"><a href="/about">Ver trayectoria completa <Arrow /></a></p>
+    <p class="more"><a href="/about/">Ver trayectoria completa <Arrow /></a></p>
   </section>
 
   <section id="proyectos" class="home-section">
@@ -53,7 +53,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
           <span class="row-when">{number(index)}</span>
           <div>
             <h3 class="row-title">
-              <a href={`/projects/${project.slug}`}>{project.title}<Arrow /></a>
+              <a href={`/projects/${project.slug}/`}>{project.title}<Arrow /></a>
             </h3>
             <p class="row-plain" data-plain>{project.plain}</p>
             <p class="row-text">{project.description}</p>
@@ -62,7 +62,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
         </li>
       ))}
     </ol>
-    <p class="more"><a href="/projects">Ver todos los proyectos <Arrow /></a></p>
+    <p class="more"><a href="/projects/">Ver todos los proyectos <Arrow /></a></p>
   </section>
 
   <section id="contacto" class="home-section">

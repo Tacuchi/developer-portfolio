@@ -31,6 +31,9 @@ espera "el inicio responde 200" "$(codigo "$base/")" 200
 espera "Sobre mí responde 200" "$(codigo "$base/about/")" 200
 espera "una ficha de proyecto responde 200" "$(codigo "$base/projects/agent-workflow/")" 200
 
+espera "una ruta sin barra final redirige" "$(codigo "$base/about")" 301
+espera "y la redirección es relativa, sin bajar a http" "$(cabecera location "$base/about")" "/about/"
+
 espera "una ruta que no existe responde 404" "$(codigo "$base/no-existe/")" 404
 espera "un proyecto retirado responde 404" "$(codigo "$base/projects/let-me-know/")" 404
 espera "la dirección con el nombre anterior responde 404" "$(codigo "$base/projects/workline/")" 404

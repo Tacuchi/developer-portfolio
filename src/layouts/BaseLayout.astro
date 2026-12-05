@@ -5,6 +5,8 @@ import Agua from '../components/Agua.astro';
 import Topbar from '../components/Topbar.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { experience } from '../data/experience';
+import { skills } from '../data/skills';
 
 interface Props {
   title?: string;
@@ -21,13 +23,23 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.rol
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(site.ogImage, Astro.site).href;
 
+// El puesto vigente es el que no tiene fecha de fin.
+const current = experience.find((job) => job.period.endsWith('actualidad'));
+
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   alternateName: site.alias,
   jobTitle: site.headline,
+  description: site.tagline,
   url: new URL('/', Astro.site).href,
+  homeLocation: {
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: site.location.city, addressCountry: site.location.country },
+  },
+  ...(current && { worksFor: { '@type': 'Organization', name: current.employer } }),
+  knowsAbout: [...new Set(Object.values(skills).flat())],
   sameAs: site.profiles.map((profile) => profile.href),
 };
 ---

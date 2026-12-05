@@ -12,7 +12,7 @@ const { project, number } = Astro.props;
 <li>
   <span class="index-no">{String(number).padStart(2, '0')}</span>
   <h3 class="index-name">
-    <a href={`/projects/${project.slug}`}>{project.title}</a>
+    <a href={`/projects/${project.slug}/`}>{project.title}</a>
   </h3>
   {project.plain && <p class="index-plain">{project.plain}</p>}
   <p>{project.description}</p>

@@ -20,7 +20,7 @@ const paragraphs = project.longDescription
 const longestWord = Math.max(...project.title.split(/\s+/).map((word) => word.length));
 ---
 
-<BaseLayout back={{ href: '/projects', label: 'Volver a proyectos' }} title={project.title} description={project.description}>
+<BaseLayout back={{ href: '/projects/', label: 'Volver a proyectos' }} title={project.title} description={project.description}>
   <article class="plate" data-plate>
     <div class="plate-head">
       <h1 class="model" style={`--chars:${project.title.length};--word:${longestWord}`}>

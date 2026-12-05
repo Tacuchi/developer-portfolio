@@ -127,6 +127,15 @@ for (const [route, html] of htmlOf) {
   for (const profile of PROFILES) {
     expect(Boolean(person?.sameAs?.includes(profile)), `${at}: persona.sameAs no incluye ${profile}`);
   }
+  expect(person?.homeLocation?.address?.addressLocality === 'Lima', `${at}: persona.homeLocation debe decir Lima`);
+  expect((person?.knowsAbout?.length ?? 0) > 0, `${at}: persona.knowsAbout está vacío`);
+
+  // Un enlace interno sin barra final pasa por una redirección y deja a Google una URL duplicada.
+  for (const href of hrefs(html)) {
+    const path = href.split('#')[0];
+    if (!path.startsWith('/') || path === CV_PATH || /\.[a-z0-9]+$/i.test(path)) continue;
+    expect(path.endsWith('/'), `${at}: el enlace interno ${href} debe terminar en «/»`);
+  }
 
   for (const href of hrefs(html)) {
     if (/linkedin\.com/i.test(href)) {
@@ -176,7 +185,7 @@ for (const file of files.filter((file) => file.endsWith('.html'))) {
   expect(new RegExp(`^<header\\b[^>]*class="${kind}(?: [^"]*)?"`).test(header),
     `${at}: la página debe abrir con ${isHome ? 'el panel' : 'la barra para volver'}`);
   if (!isHome) {
-    expect(/<a\b[^>]*class="topbar-back"[^>]*href="\/(?:projects)?"/.test(header) || /<a\b[^>]*href="\/(?:projects)?"[^>]*class="topbar-back"/.test(header),
+    expect(/<a\b[^>]*class="topbar-back"[^>]*href="\/(?:projects\/)?"/.test(header) || /<a\b[^>]*href="\/(?:projects\/)?"[^>]*class="topbar-back"/.test(header),
       `${at}: falta el enlace para volver`);
   }
   // Perfiles, CV y correo siempre a mano: en el panel o en el pie.
@@ -323,14 +332,14 @@ expect(SECTIONS.every((id) => new RegExp(`<section\\b[^>]*id="${id}"`).test(home
 const plainLines = [...home.matchAll(/<p\b[^>]*data-plain[^>]*>([\s\S]*?)<\/p>/g)].map(([, line]) => text(line));
 expect(plainLines.length === FEATURED.length && plainLines.every((line) => line.length > 20),
   'inicio: cada destacado debe explicar en lenguaje simple qué resuelve');
-expect([...home.matchAll(/<a\b[^>]*href="\/about"[^>]*>([\s\S]*?)<\/a>/g)].some(([, label]) => text(label) === 'Ver trayectoria completa'),
+expect([...home.matchAll(/<a\b[^>]*href="\/about\/"[^>]*>([\s\S]*?)<\/a>/g)].some(([, label]) => text(label) === 'Ver trayectoria completa'),
   'inicio: falta el enlace «Ver trayectoria completa»');
 const waterMotion = styles.filter(({ selector, body }) => selector.includes('.agua') && /animation[\w-]*:/.test(body));
 expect(waterMotion.length > 0 && waterMotion.every(({ parents }) =>
   parents.some((parent) => /prefers-reduced-motion:\s*no-preference/.test(parent))),
   'fondo: su movimiento debe detenerse con movimiento reducido');
 // Cada puesto del inicio lleva a su lugar en /about; cada destacado se explica también en su ficha.
-const jobLinks = hrefs(home).filter((href) => href.startsWith('/about#'));
+const jobLinks = hrefs(home).filter((href) => href.startsWith('/about/#'));
 expect(jobLinks.length === 4 && jobLinks.every((href) => about.includes(`id="${href.split('#')[1]}"`)),
   'inicio: cada puesto debe llevar a su lugar en /about');
 for (const slug of FEATURED) {
@@ -344,7 +353,7 @@ expect(['Tecnologías', 'Contacto'].every((title) => new RegExp(`<h2\\b[^>]*>${t
 const visibleCopy = [home, about].map((html) => text(html.replace(/<head>[\s\S]*?<\/head>|<script\b[^>]*>[\s\S]*?<\/script>/g, ''))).join(' ');
 expect(['Móvil', 'Herramientas', 'Correo'].every((label) => visibleCopy.includes(label)) && !/\b(Mobile|Tools|Email)\b/.test(visibleCopy),
   'rótulos: usar Móvil, Herramientas y Correo en español');
-expect([...home.matchAll(/<a\b[^>]*href="\/projects"[^>]*>([\s\S]*?)<\/a>/g)].some(([, label]) => text(label) === 'Ver todos los proyectos'),
+expect([...home.matchAll(/<a\b[^>]*href="\/projects\/"[^>]*>([\s\S]*?)<\/a>/g)].some(([, label]) => text(label) === 'Ver todos los proyectos'),
   'proyectos: el enlace debe decir «Ver todos los proyectos»');
 const headingLevels = [...about.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level));
 expect(headingLevels.length > 0 && headingLevels.every((level, index) => index === 0 || level <= headingLevels[index - 1] + 1),
